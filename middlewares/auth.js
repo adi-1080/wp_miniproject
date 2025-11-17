@@ -1,8 +1,7 @@
-import jwt from "jsonwebtoken";
-import dotenv from "dotenv";
-dotenv.config();
+const jwt = require("jsonwebtoken");
+require("dotenv").config();
 
-export const authMiddleware = (req, res, next) => {
+const authMiddleware = (req, res, next) => {
   const auth = req.headers.authorization;
   if (!auth || !auth.startsWith("Bearer ")) return res.status(401).json({ error: "Unauthorized" });
   const token = auth.split(" ")[1];
@@ -14,4 +13,6 @@ export const authMiddleware = (req, res, next) => {
     return res.status(401).json({ error: "Invalid token" });
   }
 };
-export default authMiddleware;
+
+module.exports = { authMiddleware };
+module.exports.default = authMiddleware;

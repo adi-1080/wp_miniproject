@@ -1,10 +1,10 @@
-import express from "express";
-import { createJob, listJobs, getJob } from "../controllers/jobController.js";
-import { authMiddleware } from "../middlewares/auth.js";
+const express = require("express");
+const { createJob, listJobs, getJob } = require("../controllers/jobController.js");
+const { authMiddleware } = require("../middlewares/auth.js");
 const router = express.Router();
 
 router.get("/", listJobs);
 router.get("/:id", getJob);
 router.post("/", authMiddleware, createJob); // only company creates (controller checks role)
 
-export default router;
+module.exports = router;

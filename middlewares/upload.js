@@ -1,10 +1,10 @@
-import multer from "multer";
-import cloudinary from "../config/cloudinary.js";
+const multer = require("multer");
+const cloudinary = require("../config/cloudinary.js");
 
 // Use memory storage since we'll upload directly to Cloudinary
 const storage = multer.memoryStorage();
 
-export const upload = multer({
+const upload = multer({
   storage,
   fileFilter: (req, file, cb) => {
     // Only accept PDFs
@@ -22,11 +22,11 @@ export const upload = multer({
  * @param {String} fileName - Original file name
  * @returns {Promise<String>} - Cloudinary secure URL
  */
-export const uploadToCloudinary = async (fileBuffer, fileName) => {
+const uploadToCloudinary = async (fileBuffer, fileName) => {
   return new Promise((resolve, reject) => {
     const uploadStream = cloudinary.v2.uploader.upload_stream(
       {
-        folder: "resumes", // Organize uploads in a resumes folder
+        folder: "resumes",
         resource_type: "auto",
         public_id: `${Date.now()}-${fileName.split(".")[0]}`
       },
@@ -39,9 +39,9 @@ export const uploadToCloudinary = async (fileBuffer, fileName) => {
       }
     );
 
-    // Write buffer to stream
     uploadStream.end(fileBuffer);
   });
 };
 
-export default upload;
+module.exports = { upload, uploadToCloudinary };
+module.exports.default = upload;

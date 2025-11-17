@@ -1,6 +1,6 @@
-import Job from "../models/Job.js";
+const Job = require("../models/Job.js");
 
-export const createJob = async (req, res) => {
+const createJob = async (req, res) => {
   try {
     // only company allowed (middleware enforces but double check)
     if (req.user.role !== "company") return res.status(403).json({ error: "Only companies can create jobs" });
@@ -19,13 +19,16 @@ export const createJob = async (req, res) => {
   }
 };
 
-export const listJobs = async (req, res) => {
+const listJobs = async (req, res) => {
   const jobs = await Job.find().populate("company", "name email");
   res.json(jobs);
 };
 
-export const getJob = async (req, res) => {
+const getJob = async (req, res) => {
   const job = await Job.findById(req.params.id).populate("company", "name email");
   if (!job) return res.status(404).json({ error: "Not found" });
   res.json(job);
 };
+
+module.exports = { createJob, listJobs, getJob };
+

@@ -1,5 +1,5 @@
-import stopwords from "./stopwords.js"; // we'll include a tiny stopword list below
-import skillsList from "../constants/skillsList.js";
+const stopwords = require("./stopwords.js");
+const skillsList = require("../constants/skillsList.js");
 
 /* ---------- helpers ---------- */
 
@@ -52,7 +52,7 @@ const norm = (a) => Math.sqrt(a.reduce((acc, v) => acc + (v||0)*(v||0), 0));
 
 /* ---------- TF-IDF + cosine ---------- */
 
-export const computeTfIdfCosine = (textA, textB) => {
+const computeTfIdfCosine = (textA, textB) => {
   // preprocess
   const tkA = removeStopwords(tokenize(textA));
   const tkB = removeStopwords(tokenize(textB));
@@ -95,7 +95,7 @@ export const computeTfIdfCosine = (textA, textB) => {
 
 /* ---------- Skill/Keyword matching ---------- */
 
-export const extractSkillMatches = (text) => {
+const extractSkillMatches = (text) => {
   const lower = text.toLowerCase();
   const matches = new Set();
   for (const skill of skillsList) {
@@ -115,7 +115,7 @@ function escapeRegExp(string) {
    Combine cosine (content) score and skill match ratio.
    Return final score 0-100.
 */
-export const combinedScore = (jobText, resumeText) => {
+const combinedScore = (jobText, resumeText) => {
   const cosine = computeTfIdfCosine(jobText, resumeText); // 0..1
   const jobSkills = extractSkillMatches(jobText);
   const resumeSkills = extractSkillMatches(resumeText);
@@ -137,3 +137,5 @@ export const combinedScore = (jobText, resumeText) => {
     finalScore: Math.round(final * 100) // 0..100
   };
 };
+
+module.exports = { computeTfIdfCosine, extractSkillMatches, combinedScore };

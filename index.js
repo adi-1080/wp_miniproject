@@ -1,15 +1,14 @@
-import express from "express";
-import cors from "cors";
-import dotenv from "dotenv";
-dotenv.config();
+const express = require("express");
+const cors = require("cors");
+require("dotenv").config();
 
-import { connectDB } from "./config/db.js";
+const { connectDB } = require("./config/db.js");
 
-import authRoutes from "./routes/auth.js";
-import jobRoutes from "./routes/jobs.js";
-import applicationRoutes from "./routes/applications.js";
+const authRoutes = require("./routes/auth.js");
+const jobRoutes = require("./routes/jobs.js");
+const applicationRoutes = require("./routes/applications.js");
 
-import path from "path";
+const path = require("path");
 
 const app = express();
 app.use(cors());
@@ -25,7 +24,7 @@ app.use("/api/applications", applicationRoutes);
 // health
 app.get("/", (req, res) => res.json({ ok: true }));
 
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 3000;
 
 const start = async () => {
   await connectDB();
